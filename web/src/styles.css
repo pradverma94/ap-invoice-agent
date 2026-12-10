@@ -1,0 +1,139 @@
+/* White cards on a light grey ground; system fonts, so the page asks no other server for anything. */
+:root {
+  --red: #d81f2a; --red-dark: #a50e22; --red-tint: #fdecee;
+  --ink: #1d1d1f; --muted: #5f6368; --line: #ececef; --ground: #f5f5f7;
+  --blue: #0b57d0; --blue-tint: #e8f0fe;
+  --green: #146c2e; --green-tint: #e6f4ea;
+  --amber: #8a4300; --amber-tint: #fff1dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ground); }
+h1, h2 { margin: 0; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 17px; font-weight: 700; }
+p { margin: 4px 0 0; }
+a { color: #c8102e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* frame */
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+       padding: 12px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--red); color: #fff; display: grid;
+              place-items: center; font-weight: 800; }
+.brand-name { font-weight: 800; font-size: 17px; }
+.top-nav { display: flex; gap: 4px; margin-right: auto; }
+.top-nav a { padding: 8px 12px; border-radius: 10px; color: #3c4043; font-weight: 600; }
+.top-nav a:hover { text-decoration: none; background: var(--ground); }
+.top-nav a.active { background: var(--red-tint); color: var(--red-dark); }
+.columns { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 24px 28px 40px; }
+.content { flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+/* pieces */
+.card { background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04); }
+.pad { padding: 20px 24px; }
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.strong { font-weight: 600; }
+.wrap { overflow-wrap: anywhere; }
+.code { font-size: 12px; margin-left: 6px; }
+.blank { color: var(--amber); font-style: italic; }
+.back { font-weight: 600; }
+.notice { padding: 20px 24px; background: #fff; border-radius: 14px; color: var(--muted); }
+.notice-error { color: #b3261e; }
+.flag { color: var(--amber); }
+.flag.card { background: var(--amber-tint); box-shadow: none; }
+.button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--red); color: #fff;
+          font-weight: 600; cursor: pointer; }
+.button:hover:not(:disabled) { background: var(--red-dark); }
+.button:disabled { opacity: .5; cursor: default; }
+.link-button { border: 0; background: var(--blue-tint); color: var(--blue); border-radius: 999px; padding: 6px 12px;
+               font-weight: 600; cursor: pointer; align-self: flex-end; }
+.chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip-amber { background: var(--amber-tint); color: var(--amber); }
+.chip-blue { background: var(--blue-tint); color: var(--blue); }
+.chip-green { background: var(--green-tint); color: var(--green); }
+.chip-red { background: var(--red-tint); color: var(--red-dark); }
+.chip-grey { background: #ececef; color: #3c4043; }
+.corrected { margin-left: 8px; }
+
+/* status tiles */
+/* The Invoices page fills the window. The status tiles are a narrow list on the left that scrolls on its own;
+   the invoice list beside it scrolls on its own too, so neither pushes the other out of view. */
+.dashboard { display: flex; flex-direction: column; gap: 20px; height: calc(100vh - 150px); min-height: 520px; }
+.dashboard-body { flex: 1; min-height: 0; display: flex; gap: 16px; }
+.dashboard-body > section { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tiles { flex: 0 0 200px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 2px 4px 2px 2px; }
+.tile { flex: none; border: 2px solid transparent; padding: 10px 14px; text-align: left; cursor: pointer; display: flex;
+        flex-direction: column; gap: 2px; }
+.tile[aria-pressed="true"] { border-color: currentColor; }
+.tile-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tile-label { font-weight: 600; }
+.tile-count { font-size: 20px; font-weight: 800; }
+.tone-amber { color: var(--amber); } .tone-blue { color: var(--blue); } .tone-green { color: var(--green); }
+.tone-red { color: var(--red-dark); } .tone-grey { color: #3c4043; }
+
+/* invoice list */
+.chat-form input { min-height: 40px; padding: 0 12px; border: 1px solid #c9c9cf; border-radius: 10px; background: #fff; }
+/* The list scrolls inside its card; the header row stays put. */
+.table-scroll { overflow: auto; flex: 1; min-height: 0; }
+thead th { position: sticky; top: 0; z-index: 1; background: #fff; box-shadow: inset 0 -1px 0 var(--line); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 24px; }
+.row-link { cursor: pointer; }
+.row-link:hover td { background: #fafafb; }
+.nowrap { white-space: nowrap; }
+.block { display: block; }
+/* One line of the flag reason; the full text is in its tooltip and on the invoice's own page. */
+.reason { display: block; max-width: 240px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table-foot { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; }
+
+/* a file shown as a table: the register, a master file */
+.sheet { display: flex; flex-direction: column; max-height: calc(100vh - 210px); min-height: 240px; }
+.sheet td, .sheet th { white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.sheet tr.highlighted td { background: var(--amber-tint); }
+.sheet-head { padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.button-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px;
+               background: var(--red); color: #fff; font-weight: 600; }
+.button-link:hover { background: var(--red-dark); color: #fff; text-decoration: none; }
+
+/* one invoice */
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 24px; margin: 16px 0 0; }
+.facts dt { font-size: 13px; }
+.facts dd { margin: 2px 0 0; font-weight: 500; overflow-wrap: anywhere; }
+.trail { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.trail-item { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 3px solid var(--line); }
+.trail-approve { border-color: var(--green); } .trail-reject { border-color: var(--red); }
+.trail-question, .trail-unclear { border-color: #e0a030; }
+/* On a wide screen the original document sits beside the details, so the two can be compared. */
+.beside { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.beside-main { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.beside-document { flex: 1 1 420px; min-width: 0; position: sticky; top: 24px; }
+.document { width: 100%; height: min(720px, calc(100vh - 150px)); margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; }
+
+/* assistant */
+.chat { flex: 1 1 340px; max-width: 460px; position: sticky; top: 24px; display: flex; flex-direction: column;
+        max-height: calc(100vh - 48px); }
+.chat-head { padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+.chat-messages { list-style: none; margin: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
+                 overflow-y: auto; min-height: 160px; flex: 1; }
+.chat-message { padding: 10px 12px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 92%; }
+.chat-you { align-self: flex-end; background: var(--red-tint); }
+.chat-assistant { align-self: flex-start; background: var(--ground); }
+.chat-error { align-self: flex-start; background: var(--amber-tint); color: #b3261e; }
+.chat-sources { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.chat-sources summary { cursor: pointer; }
+.chat-sources code { display: block; margin-top: 4px; white-space: pre-wrap; }
+.chat-example { width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+                background: #fff; cursor: pointer; }
+.chat-example:hover { border-color: var(--blue); }
+.chat-form { display: flex; gap: 8px; padding: 12px 20px 18px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; min-width: 0; }

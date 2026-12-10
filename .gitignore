@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+/secrets/
+/data/
+/data-before-reset-*/
+/edit/
+/DESIGN.md
+/DEMO.md
+/AP-Invoice-Agent-Design.pdf
+/manual-test/
+.DS_Store
+node_modules/
+/web/dist/

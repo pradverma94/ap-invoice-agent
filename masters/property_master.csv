@@ -1,0 +1,5 @@
+property_code,property_name,address,l1_approver,l2_approver,l3_approver
+P001,Lindenhof Residences,"Lindenstrasse 8, 10969 Berlin",manager.p001@example-realty.test,regional.head@example-realty.test,cfo@example-realty.test
+P002,Rheinblick Tower,"Uferstrasse 21, 50668 Koeln",manager.p002@example-realty.test,regional.head@example-realty.test,cfo@example-realty.test
+P003,Isarhof,"Parkallee 40, 80333 Muenchen",manager.p003@example-realty.test,regional.head@example-realty.test,cfo@example-realty.test
+P004,Isarhof Parkhaus,"Parkallee 40, 80333 Muenchen",manager.p004@example-realty.test,regional.head@example-realty.test,cfo@example-realty.test
