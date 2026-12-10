@@ -173,8 +173,19 @@ uv pip install -p .venv -r requirements.txt
 
 Without `uv`: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
-**2. OpenRouter key.** Create a file named `.env` in this folder (never committed) with one line that sets
-`OPENROUTER_API_KEY` to your key.
+**2. OpenRouter key.** Copy `.env.example` to `.env` in this folder (`.env` is never committed) and set
+`OPENROUTER_API_KEY` to your key:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Required | What it is |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Yes | Your [OpenRouter](https://openrouter.ai/keys) API key, used for every LLM call |
+| `EXTRACT_MODEL` | No | Model that reads invoices (default `openai/gpt-5.4-mini`) |
+| `CLASSIFY_MODEL` | No | Model that reads approver replies (default `openai/gpt-5.4-mini`) |
+| `CHAT_MODEL` | No | Model behind the chat assistant (default `openai/gpt-5.4-mini`) |
 
 **3. Gmail sign-in.** In Google Cloud: create a project, enable the Gmail API, set up the OAuth consent screen
 with your mailbox as a test user, and create an OAuth client of type *Desktop app*. Save its JSON file as
