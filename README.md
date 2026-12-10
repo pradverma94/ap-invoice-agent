@@ -17,12 +17,12 @@ instead of guessing.
 
 ## Demo
 
-| Product walkthrough (3:18, with voice-over) | How the LangGraph graphs flow (2:03) |
+| Product walkthrough (3:18, with voice-over) | How the LangGraph graphs flow (3:04, with voice-over) |
 |---|---|
-| [![Product walkthrough](docs/media/demo-preview.jpg)](https://github.com/pradverma94/ap-invoice-agent/raw/main/docs/media/ap-invoice-agent-demo-voiceover.mp4) | [![LangGraph architecture](docs/media/langgraph-preview.jpg)](https://github.com/pradverma94/ap-invoice-agent/raw/main/docs/media/langgraph-architecture.mp4) |
+| [![Product walkthrough](docs/media/demo-preview.jpg)](https://github.com/pradverma94/ap-invoice-agent/raw/main/docs/media/ap-invoice-agent-demo-voiceover.mp4) | [![LangGraph architecture](docs/media/langgraph-preview.jpg)](https://github.com/pradverma94/ap-invoice-agent/raw/main/docs/media/langgraph-architecture-voiceover.mp4) |
 | Four invoices arrive by email; three go to approval, one is flagged, fixed in Excel, reminded and timed out | The intake, invoice and chat graphs, node by node, from START to END |
 
-Click a preview to download and play the video (1080p MP4, about 10 MB each).
+Click a preview to download and play the video (1080p MP4, 12 to 15 MB each).
 
 ![Dashboard](docs/media/dashboard.jpg)
 
